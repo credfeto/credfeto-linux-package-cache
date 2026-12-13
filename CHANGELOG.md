@@ -36,6 +36,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Corrected 'Not defiled' typo to 'Not defined' in certs/generate error messages
 - Cache serves chaotic-aur again: per-mirror server blocks follow https upstream redirects server-side
 - Package-file locations now retry the next mirror on upstream 404 or 5xx responses (#23)
+- Set persist-credentials: false on checkout steps in own workflows (#36)
 ### Changed
 - Re-enabled TLS on pacman.local/flathub.local, 60-day cache for immutable files; /ping now = /health
 - Moved pacman.local and flathub.local TLS back onto shared port 7777, distinguished by SNI
