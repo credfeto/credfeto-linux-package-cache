@@ -9,20 +9,8 @@ die() {
 BASEDIR="$(dirname "$(readlink -f "$0")")"
 echo "Script Dir: $BASEDIR"
 
-echo "Updating systemd scripts"
-cat "systemd-unit/credfeto-linux-package-cache.service" | sed "s:/home/markr/work/credfeto-linux-package-cache:$BASEDIR:g" | sudo tee /etc/systemd/system/credfeto-linux-package-cache.service
-sudo cp "$BASEDIR/systemd-unit/credfeto-linux-package-cache.timer" /etc/systemd/system/credfeto-linux-package-cache.timer
-
-
-echo "systemd reload"
-sudo systemctl daemon-reload
-
-echo "Enable credfeto-linux-package-cache.timer"
-sudo systemctl enable credfeto-linux-package-cache.timer
-
-echo "Start credfeto-linux-package-cache.timer"
-sudo systemctl start credfeto-linux-package-cache.timer
-
-"$BASEDIR/update"
+# ./update does the whole setup, installs linux-cache-update.timer (hourly at
+# UPDATE_MINUTE) and removes the old 5-minute credfeto-linux-package-cache timer.
+"$BASEDIR/update" || die "update failed"
 
 echo "Done"
