@@ -43,6 +43,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Moved pacman.local and flathub.local TLS back onto shared port 7777, distinguished by SNI
 - Standardised build-pacman-nginx on the die/success/info shell output convention
 - cache-watchtower now runs on a configurable cron schedule (WATCHTOWER_SCHEDULE) and cleans up images
+- Replaced Watchtower with linux-cache-update.timer, an hourly ./update at UPDATE_MINUTE (#42)
 ### Deprecated
 ### Removed
 - Removed dead pacoloco.yaml config, cache-pacoloco volume and unused arch-pkgs cache directory

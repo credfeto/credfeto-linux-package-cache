@@ -1,18 +1,5 @@
 ---
 services:
-  cache-watchtower:
-    image: nickfedor/watchtower:latest
-    container_name: cache-watchtower
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    restart: always
-    environment:
-      WATCHTOWER_NOTIFICATIONS_HOSTNAME: linux-cache
-      WATCHTOWER_CLEANUP: "true"
-      WATCHTOWER_SCHEDULE: "${WATCHTOWER_SCHEDULE:-0 42 * * * *}"
-    networks:
-      - cache
-
   cache-restarter:
     image: ghcr.io/credfeto/cache-restarter:latest
     container_name: cache-restarter
@@ -27,12 +14,6 @@ services:
       - ALL
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-
-networks:
-  cache:
-    driver: bridge
-    enable_ipv6: true
-
 
 volumes:
   cache-pacman:
