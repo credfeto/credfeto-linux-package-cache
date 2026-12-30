@@ -377,8 +377,10 @@ location_block() {
 
 @test "chaotic-aur origin fallback keeps the package cache key" {
   block=$(location_block 'location @chaotic_aur_origin {')
-  [[ "$block" == *'rewrite ^/repo/(.*)\$ /repos/\$1 break;'* ]]
-  [[ "$block" == *'proxy_cache_key     \$chaotic_aur_cache_key;'* ]]
+  expected_rewrite="rewrite ^/repo/(.*)\\\$ /repos/\\\$1 break;"
+  expected_cache_key="proxy_cache_key     \\\$chaotic_aur_cache_key;"
+  [[ "$block" == *"$expected_rewrite"* ]]
+  [[ "$block" == *"$expected_cache_key"* ]]
   [[ "$block" != *"error_page"* ]]
 }
 
